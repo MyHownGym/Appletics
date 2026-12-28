@@ -4,6 +4,10 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Home from "@/pages/Home";
 import LegalMentions from "@/pages/LegalMentions";
+import Inactive from "@/pages/Inactive";
+
+// true : le site affiche seulement la page « Site inactif » (mettre false pour le réactiver).
+const SITE_INACTIVE = true;
 
 function NotFound() {
   return (
@@ -20,6 +24,14 @@ function NotFound() {
 }
 
 function AppLayout() {
+  if (SITE_INACTIVE) {
+    return (
+      <Routes>
+        <Route path="/mentions-legales" element={<><Navbar /><LegalMentions /><Footer /></>} />
+        <Route path="*" element={<Inactive />} />
+      </Routes>
+    );
+  }
   return (
     <>
       <Navbar />
