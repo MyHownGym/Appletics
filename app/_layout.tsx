@@ -16,6 +16,7 @@ import { useStartup } from '@/hooks/useStartup';
 import { useStartupProgress } from '@/hooks/useStartupProgress';
 import { useAuthStartup } from '@/hooks/useAuthStartup';
 import { StartupOverlay } from '@/components/feature/StartupOverlay';
+import { AppPausedScreen } from '@/components/feature/AppPausedScreen';
 import { StatusBar } from 'expo-status-bar';
 import { useApp } from '@/hooks/useApp';
 import { Colors } from '@/constants/theme';
@@ -186,7 +187,11 @@ function StartupSession() {
   </View>;
 }
 
+// true : l'app affiche seulement l'écran « Appletics est en pause » (mettre false pour la réactiver).
+const APP_PAUSED = true;
+
 export default function RootLayout() {
+  if (APP_PAUSED) return <AppPausedScreen />;
   return (
     <AlertProvider>
       <SafeAreaProvider>
